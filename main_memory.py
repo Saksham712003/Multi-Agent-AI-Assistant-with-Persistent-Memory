@@ -3,10 +3,8 @@ import json
 import time
 from typing import TypedDict, List
 
-# --- LangChain and LangGraph Imports ---
 from langchain_core.pydantic_v1 import BaseModel, Field
 from langchain.chains import ConversationChain
-# MODIFIED: Changed the memory import
 from langchain.memory import ConversationBufferWindowMemory
 from langchain_openai import ChatOpenAI
 from langgraph.graph import StateGraph, END
@@ -28,7 +26,7 @@ def get_llm():
         openai_api_base=YOUR_VM_URL,
         openai_api_key="local-key-is-not-used",
         temperature=0.0,
-        max_tokens=256
+        max_tokens=128
     )
 
 # ===============================================================
@@ -91,8 +89,8 @@ def call_llm_with_requests(prompt: str) -> dict:
             {"role": "system", "content": "You are an expert assistant that extracts location and routing information. Your job is to identify all locations and the route type (e.g., car, walking). Return a JSON object with 'locations' (an ordered list) and 'route_type'. The route_type should be a single keyword like 'driving', 'foot', or 'bike'. Default to 'driving'. Always respond with valid JSON."},
             {"role": "user", "content": prompt}
         ],
-        "temperature": 0.0,
-        "max_tokens": 150,
+        "temperature": 0.1,
+        "max_tokens": 128,
         "response_format": {"type": "json_object"}
     }
     headers = {"Content-Type": "application/json"}
