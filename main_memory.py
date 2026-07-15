@@ -25,8 +25,8 @@ def get_llm():
         model=YOUR_MODEL_NAME,
         openai_api_base=YOUR_VM_URL,
         openai_api_key="local-key-is-not-used",
-        temperature=0.0,
-        max_tokens=128
+        temperature=0.1,
+        max_tokens=100
     )
 
 # ===============================================================
@@ -89,8 +89,11 @@ def call_llm_with_requests(prompt: str) -> dict:
             {"role": "system", "content": "You are an expert assistant that extracts location and routing information. Your job is to identify all locations and the route type (e.g., car, walking). Return a JSON object with 'locations' (an ordered list) and 'route_type'. The route_type should be a single keyword like 'driving', 'foot', or 'bike'. Default to 'driving'. Always respond with valid JSON."},
             {"role": "user", "content": prompt}
         ],
-        "temperature": 0.1,
-        "max_tokens": 128,
+         "temperature": 0.1,           # Focused
+        "max_tokens": 60,             # Tight limit  
+        "top_p": 0.6,                # Decisive choices
+        "presence_penalty": 0.7,      # Avoid repetition
+        "stop": ["\n", "Note:", "Additionally:"],  # Stop elaboration
         "response_format": {"type": "json_object"}
     }
     headers = {"Content-Type": "application/json"}

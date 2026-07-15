@@ -1,0 +1,7 @@
+requests
+langchain<0.3.0
+langchain-openai<0.3.0
+langgraph
+langchain-community<0.3.0
+SQLAlchemy
+python-dotenv
