@@ -1,11 +1,11 @@
 from langgraph.graph import StateGraph, END
-from prod_agent.agents.state import AgentState
-from prod_agent.agents.orchestrator import orchestrator_agent
-from prod_agent.agents.path_agent import path_agent
-from prod_agent.agents.song_agent import song_agent
-from prod_agent.agents.research_agent import research_agent
-from prod_agent.agents.wellness_agent import wellness_agent
-from prod_agent.agents.holiday_planner import holiday_planner_agent
+from agents.state import AgentState
+from agents.orchestrator import orchestrator_agent
+from agents.path_agent import path_agent
+from agents.song_agent import song_agent
+from agents.research_agent import research_agent
+from agents.wellness_agent import wellness_agent
+from agents.holiday_planner import holiday_planner_agent
 
 def route_logic(state: AgentState) -> str:
     print(f"\n--- Routing Logic --- (Decision: '{state.get('intent_type')}')")

@@ -2,8 +2,8 @@ import requests
 import json
 import re
 from langchain_openai import ChatOpenAI
-from prod_agent.config.settings import YOUR_VM_URL, YOUR_MODEL_NAME
-from prod_agent.tools.decorators import time_tool
+from config.settings import YOUR_VM_URL, YOUR_MODEL_NAME
+from tools.decorators import time_tool
 
 def get_llm_for_memory():
     """Creates a LangChain-compatible LLM object for the conversation memory."""

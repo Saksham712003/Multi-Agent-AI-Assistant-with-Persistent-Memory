@@ -5,8 +5,8 @@ import webbrowser
 import calendar
 import datetime
 from typing import List, Optional
-from prod_agent.config.settings import API_NINJAS_KEY, OPENTRIPMAP_API_KEY
-from prod_agent.tools.decorators import time_tool
+from config.settings import API_NINJAS_KEY, OPENTRIPMAP_API_KEY
+from tools.decorators import time_tool
 
 @time_tool
 def get_coordinates(location: str) -> dict:

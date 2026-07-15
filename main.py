@@ -8,9 +8,9 @@ from langchain.chains import ConversationChain
 from langchain.memory import ConversationBufferMemory
 from langchain_community.chat_message_histories import SQLChatMessageHistory
 
-from prod_agent.config.settings import DATABASE_FILE_NAME
-from prod_agent.tools.llm_utils import get_llm_for_memory
-from prod_agent.graph import build_graph
+from config.settings import DATABASE_FILE_NAME
+from tools.llm_utils import get_llm_for_memory
+from graph import build_graph
 
 def main():
     """Sets up the conversational loop, memory, and database connection."""

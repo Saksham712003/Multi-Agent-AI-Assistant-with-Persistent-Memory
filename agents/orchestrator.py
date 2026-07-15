@@ -1,7 +1,7 @@
 import datetime
-from prod_agent.agents.state import AgentState
-from prod_agent.tools.decorators import time_agent
-from prod_agent.tools.llm_utils import call_llm
+from agents.state import AgentState
+from tools.decorators import time_agent
+from tools.llm_utils import call_llm
 
 @time_agent
 def orchestrator_agent(state: AgentState) -> AgentState:

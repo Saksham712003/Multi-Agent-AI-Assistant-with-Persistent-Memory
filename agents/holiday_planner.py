@@ -1,8 +1,8 @@
 import json
-from prod_agent.agents.state import AgentState
-from prod_agent.tools.decorators import time_agent
-from prod_agent.tools.external_tools import get_coordinates, get_points_of_interest, get_historical_weather
-from prod_agent.tools.llm_utils import call_llm
+from agents.state import AgentState
+from tools.decorators import time_agent
+from tools.external_tools import get_coordinates, get_points_of_interest, get_historical_weather
+from tools.llm_utils import call_llm
 
 @time_agent
 def holiday_planner_agent(state: AgentState) -> AgentState:

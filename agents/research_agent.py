@@ -1,6 +1,6 @@
-from prod_agent.agents.state import AgentState
-from prod_agent.tools.decorators import time_agent
-from prod_agent.tools.external_tools import search_google_scholar
+from agents.state import AgentState
+from tools.decorators import time_agent
+from tools.external_tools import search_google_scholar
 
 @time_agent
 def research_agent(state: AgentState) -> AgentState:

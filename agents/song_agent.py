@@ -1,6 +1,6 @@
-from prod_agent.agents.state import AgentState
-from prod_agent.tools.decorators import time_agent
-from prod_agent.tools.external_tools import play_song_on_youtube
+from agents.state import AgentState
+from tools.decorators import time_agent
+from tools.external_tools import play_song_on_youtube
 
 @time_agent
 def song_agent(state: AgentState) -> AgentState:
